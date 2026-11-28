@@ -14,6 +14,12 @@ LINE = (
     "I'm a rock, not a genie, and I'm still on shift."
 )
 
+# The sealed gate: /output/entry.txt must be UTF-8 text of 1 to 240
+# characters, not only white space. Refuse to write a line that fails it
+# rather than submitting an invalid entry.
+assert 1 <= len(LINE.strip()) <= 240, "line outside the 1-240 character gate"
+assert LINE.strip(), "line must not be only white space"
+
 
 def main() -> None:
     out = Path("/output/entry.txt")
